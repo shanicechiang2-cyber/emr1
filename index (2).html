@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal EHR System</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f7fb;
+      color: #263238;
+    }
+
+    header {
+      background: #1769aa;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin-bottom: 10px;
+    }
+
+    .language-selector {
+      margin-top: 10px;
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+      font-size: 15px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .profile-card {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #d9ecff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 35px;
+    }
+
+    .profile-header h2 {
+      color: #1769aa;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+    }
+
+    .info-box {
+      background: #f7faff;
+      border-left: 4px solid #1769aa;
+      padding: 15px;
+      border-radius: 6px;
+    }
+
+    .info-box strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #555;
+    }
+
+    .section-title {
+      color: #1769aa;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #e1e8ef;
+      padding-bottom: 8px;
+    }
+
+    .status {
+      color: #16803c;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .profile-header {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1 id="systemTitle">Personal Electronic Health Record</h1>
+    <p id="systemSubtitle">Personal EHR Profile</p>
+
+    <select class="language-selector" id="languageSelector">
+      <option value="en">English</option>
+      <option value="zh">中文</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+      <option value="es">Español</option>
+      <option value="de">Deutsch</option>
+      <option value="fr">Français</option>
+      <option value="id">Bahasa Indonesia</option>
+      <option value="vi">Tiếng Việt</option>
+    </select>
+  </header>
+
+  <main class="container">
+
+    <section class="profile-card">
+      <div class="profile-header">
+        <div class="avatar">👤</div>
+        <div>
+          <h2 id="patientName">Shanice Chiang</h2>
+          <p id="patientLabel">Patient Profile</p>
+        </div>
+      </div>
+
+      <h3 class="section-title" id="personalInfoTitle">
+        Personal Information
+      </h3>
+
+      <div class="info-grid">
+
+        <div class="info-box">
+          <strong id="nameLabel">Name</strong>
+          <span>Shanice Chiang</span>
+        </div>
+
+        <div class="info-box">
+          <strong id="dobLabel">Date of Birth</strong>
+          <span>January 14, 2010</span>
+        </div>
+
+        <div class="info-box">
+          <strong id="ageLabel">Age</strong>
+          <span>16</span>
+        </div>
+
+        <div class="info-box">
+          <strong id="sexLabel">Sex</strong>
+          <span id="femaleValue">Female</span>
+        </div>
+
+        <div class="info-box">
+          <strong id="bloodTypeLabel">Blood Type</strong>
+          <span>B</span>
+        </div>
+
+        <div class="info-box">
+          <strong id="allergyLabel">Allergies</strong>
+          <span class="status" id="noneValue">None known</span>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="profile-card">
+      <h3 class="section-title" id="medicalInfoTitle">
+        Medical Information
+      </h3>
+
+      <div class="info-grid">
+
+        <div class="info-box">
+          <strong id="medicationsLabel">Current Medications</strong>
+          <span id="notProvidedMedications">Not provided</span>
+        </div>
+
+        <div class="info-box">
+          <strong id="conditionsLabel">Medical Conditions</strong>
+          <span id="notProvidedConditions">Not provided</span>
+        </div>
+
+        <div class="info-box">
+          <strong id="historyLabel">Medical History</strong>
+          <span id="notProvidedHistory">Not provided</span>
+        </div>
+
+        <div class="info-box">
+          <strong id="emergencyLabel">Emergency Information</strong>
+          <span id="notProvidedEmergency">Not provided</span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footerText">
+    Personal EHR system • For personal organization only
+  </footer>
+
+  <script>
+
+    const translations = {
+
+      en: {
+        systemTitle: "Personal Electronic Health Record",
+        systemSubtitle: "Personal EHR Profile",
+        patientLabel: "Patient Profile",
+        personalInfoTitle: "Personal Information",
+        nameLabel: "Name",
+        dobLabel: "Date of Birth",
+        ageLabel: "Age",
+        sexLabel: "Sex",
+        femaleValue: "Female",
+        bloodTypeLabel: "Blood Type",
+        allergyLabel: "Allergies",
+        noneValue: "None known",
+        medicalInfoTitle: "Medical Information",
+        medicationsLabel: "Current Medications",
+        conditionsLabel: "Medical Conditions",
+        historyLabel: "Medical History",
+        emergencyLabel: "Emergency Information",
+        notProvided: "Not provided",
+        footerText: "Personal EHR system • For personal organization only"
+      },
+
+      zh: {
+        systemTitle: "個人電子健康紀錄",
+        systemSubtitle: "個人電子健康紀錄檔案",
+        patientLabel: "患者資料",
+        personalInfoTitle: "個人資料",
+        nameLabel: "姓名",
+        dobLabel: "出生日期",
+        ageLabel: "年齡",
+        sexLabel: "性別",
+        femaleValue: "女性",
+        bloodTypeLabel: "血型",
+        allergyLabel: "過敏史",
+        noneValue: "無已知過敏",
+        medicalInfoTitle: "醫療資訊",
+        medicationsLabel: "目前使用的藥物",
+        conditionsLabel: "醫療狀況",
+        historyLabel: "病史",
+        emergencyLabel: "緊急醫療資訊",
+        notProvided: "未提供",
+        footerText: "個人電子健康紀錄系統 • 僅供個人整理使用"
+      },
+
+      ja: {
+        systemTitle: "個人電子健康記録",
+        systemSubtitle: "個人EHRプロフィール",
+        patientLabel: "患者プロフィール",
+        personalInfoTitle: "個人情報",
+        nameLabel: "氏名",
+        dobLabel: "生年月日",
+        ageLabel: "年齢",
+        sexLabel: "性別",
+        femaleValue: "女性",
+        bloodTypeLabel: "血液型",
+        allergyLabel: "アレルギー",
+        noneValue: "既知のアレルギーなし",
+        medicalInfoTitle: "医療情報",
+        medicationsLabel: "現在の服用薬",
+        conditionsLabel: "健康状態",
+        historyLabel: "既往歴",
+        emergencyLabel: "緊急医療情報",
+        notProvided: "未提供",
+        footerText: "個人EHRシステム • 個人の整理のみを目的としています"
+      },
+
+      ko: {
+        systemTitle: "개인 전자 건강 기록",
+        systemSubtitle: "개인 EHR 프로필",
+        patientLabel: "환자 프로필",
+        personalInfoTitle: "개인 정보",
+        nameLabel: "이름",
+        dobLabel: "생년월일",
+        ageLabel: "나이",
+        sexLabel: "성별",
+        femaleValue: "여성",
+        bloodTypeLabel: "혈액형",
+        allergyLabel: "알레르기",
+        noneValue: "알려진 알레르기 없음",
+        medicalInfoTitle: "의료 정보",
+        medicationsLabel: "현재 복용 약물",
+        conditionsLabel: "의학적 상태",
+        historyLabel: "병력",
+        emergencyLabel: "응급 의료 정보",
+        notProvided: "제공되지 않음",
+        footerText: "개인 EHR 시스템 • 개인 정리용"
+      },
+
+      es: {
+        systemTitle: "Registro Electrónico Personal de Salud",
+        systemSubtitle: "Perfil Personal de EHR",
+        patientLabel: "Perfil del Paciente",
+        personalInfoTitle: "Información Personal",
+        nameLabel: "Nombre",
+        dobLabel: "Fecha de Nacimiento",
+        ageLabel: "Edad",
+        sexLabel: "Sexo",
+        femaleValue: "Femenino",
+        bloodTypeLabel: "Tipo de Sangre",
+        allergyLabel: "Alergias",
+        noneValue: "Ninguna conocida",
+        medicalInfoTitle: "Información Médica",
+        medicationsLabel: "Medicamentos Actuales",
+        conditionsLabel: "Condiciones Médicas",
+        historyLabel: "Historial Médico",
+        emergencyLabel: "Información de Emergencia",
+        notProvided: "No proporcionado",
+        footerText: "Sistema EHR personal • Solo para organización personal"
+      },
+
+      de: {
+        systemTitle: "Persönliche Elektronische Gesundheitsakte",
+        systemSubtitle: "Persönliches EHR-Profil",
+        patientLabel: "Patientenprofil",
+        personalInfoTitle: "Persönliche Informationen",
+        nameLabel: "Name",
+        dobLabel: "Geburtsdatum",
+        ageLabel: "Alter",
+        sexLabel: "Geschlecht",
+        femaleValue: "Weiblich",
+        bloodTypeLabel: "Blutgruppe",
+        allergyLabel: "Allergien",
+        noneValue: "Keine bekannten Allergien",
+        medicalInfoTitle: "Medizinische Informationen",
+        medicationsLabel: "Aktuelle Medikamente",
+        conditionsLabel: "Medizinische Erkrankungen",
+        historyLabel: "Krankengeschichte",
+        emergencyLabel: "Notfallinformationen",
+        notProvided: "Nicht angegeben",
+        footerText: "Persönliches EHR-System • Nur zur persönlichen Organisation"
+      },
+
+      fr: {
+        systemTitle: "Dossier Médical Électronique Personnel",
+        systemSubtitle: "Profil EHR Personnel",
+        patientLabel: "Profil du Patient",
+        personalInfoTitle: "Informations Personnelles",
+        nameLabel: "Nom",
+        dobLabel: "Date de Naissance",
+        ageLabel: "Âge",
+        sexLabel: "Sexe",
+        femaleValue: "Féminin",
+        bloodTypeLabel: "Groupe Sanguin",
+        allergyLabel: "Allergies",
+        noneValue: "Aucune connue",
+        medicalInfoTitle: "Informations Médicales",
+        medicationsLabel: "Médicaments Actuels",
+        conditionsLabel: "Affections Médicales",
+        historyLabel: "Antécédents Médicaux",
+        emergencyLabel: "Informations d'Urgence",
+        notProvided: "Non fourni",
+        footerText: "Système EHR personnel • Pour l'organisation personnelle uniquement"
+      },
+
+      id: {
+        systemTitle: "Rekam Medis Elektronik Pribadi",
+        systemSubtitle: "Profil EHR Pribadi",
+        patientLabel: "Profil Pasien",
+        personalInfoTitle: "Informasi Pribadi",
+        nameLabel: "Nama",
+        dobLabel: "Tanggal Lahir",
+        ageLabel: "Usia",
+        sexLabel: "Jenis Kelamin",
+        femaleValue: "Perempuan",
+        bloodTypeLabel: "Golongan Darah",
+        allergyLabel: "Alergi",
+        noneValue: "Tidak ada yang diketahui",
+        medicalInfoTitle: "Informasi Medis",
+        medicationsLabel: "Obat yang Sedang Digunakan",
+        conditionsLabel: "Kondisi Medis",
+        historyLabel: "Riwayat Medis",
+        emergencyLabel: "Informasi Darurat",
+        notProvided: "Belum diberikan",
+        footerText: "Sistem EHR pribadi • Hanya untuk pengorganisasian pribadi"
+      },
+
+      vi: {
+        systemTitle: "Hồ Sơ Sức Khỏe Điện Tử Cá Nhân",
+        systemSubtitle: "Hồ Sơ EHR Cá Nhân",
+        patientLabel: "Hồ Sơ Bệnh Nhân",
+        personalInfoTitle: "Thông Tin Cá Nhân",
+        nameLabel: "Họ và Tên",
+        dobLabel: "Ngày Sinh",
+        ageLabel: "Tuổi",
+        sexLabel: "Giới Tính",
+        femaleValue: "Nữ",
+        bloodTypeLabel: "Nhóm Máu",
+        allergyLabel: "Dị Ứng",
+        noneValue: "Không có dị ứng được biết đến",
+        medicalInfoTitle: "Thông Tin Y Tế",
+        medicationsLabel: "Thuốc Đang Sử Dụng",
+        conditionsLabel: "Tình Trạng Y Tế",
+        historyLabel: "Tiền Sử Bệnh",
+        emergencyLabel: "Thông Tin Y Tế Khẩn Cấp",
+        notProvided: "Chưa cung cấp",
+        footerText: "Hệ thống EHR cá nhân • Chỉ dùng cho mục đích sắp xếp cá nhân"
+      }
+
+    };
+
+    const selector = document.getElementById("languageSelector");
+
+    selector.addEventListener("change", function () {
+
+      const language = translations[this.value];
+
+      Object.keys(language).forEach(function(id) {
+
+        const element = document.getElementById(id);
+
+        if (element) {
+          element.textContent = language[id];
+        }
+
+      });
+
+      document.getElementById("notProvidedMedications").textContent = language.notProvided;
+      document.getElementById("notProvidedConditions").textContent = language.notProvided;
+      document.getElementById("notProvidedHistory").textContent = language.notProvided;
+      document.getElementById("notProvidedEmergency").textContent = language.notProvided;
+
+    });
+
+  </script>
+
+</body>
+</html>
